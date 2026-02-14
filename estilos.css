@@ -1,0 +1,44 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body{
+   background-image: url(/IMG/cine.jfif);
+   background-repeat: no-repeat;
+   background-size: cover;
+    min-height: 100vh;
+}
+
+/*Nombre usuario PSUP*/
+#nombreusuario{
+    color: #feeddd;
+    font-size: large;
+    margin: auto;
+}
+
+
+/*Estilos LogIn*/
+.login-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 40px);
+    padding: 20px;
+}
+
+.login-card{
+    backdrop-filter: blur(30px);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px #400D01;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card h2{
+    color:#fcb6b6;
+    text-shadow: 5px 10px 40px #400D01;
+}

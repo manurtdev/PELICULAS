@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFlix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Slabo+27px&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="/estilos.css">
+
+</head>
+
+<body>
+    <!--Menuuuuuuuuuuuuuuuuuuuuuuuu-->
+    <nav class="navbar navbar-dark bg-dark mb-0 sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-film"></i>
+                CineFlix
+            </span>
+            <div class="d-flex gap-2">
+                <p class="usuarioLogueado" id="nombreusuario"></p>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAdd">
+                    <i class="bi bi-patch-plus"></i>
+                    Agregar película
+                </button>
+
+                <button id="btnEntrar" class="btn btn-primary">Entrar</button>
+                <button id="btnSalir" class="btn btn-danger" style="display: none;">Salir</button>
+            </div>
+        </div>
+    </nav>
+
+
+    <section id="loginSection" class="login-container">
+        <div class="login-card">
+            <h2 class="text-center mb-4"> <i class="bi bi-film"></i> Cineflix</h2>
+
+            <ul class="nav nav-tabs mb-4" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button data-bs-target="#login" data-bs-toggle="tab" type="button" role="tab" id="login-tab"
+                        class="nav-link active"> Iniciar Sesión</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button data-bs-target="#registrar" data-bs-toggle="tab" type="button" role="tab" id="registrar-tab"
+                        class="nav-link">Registrarse</button>
+                </li>
+            </ul>
+
+
+            <!--Formulario del login-->
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                    <form id="form-login">
+
+                        <div class="mb-3">
+                            <label for="inputUser" class="form-label">Usuario</label>
+                            <input required placeholder="Ingrese el usuario" type="text" class="form-control"
+                                id="inputUser">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Contraseña</label>
+                            <input required placeholder="Ingrese la contraseña" type="password" class="form-control"
+                                id="inputPassword">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="registrar" role="tabpanel" aria-labelledby="registrar-tab">
+
+                    <form id="form-registrar">
+                        <div class="mb-3">
+                            <label for="inputNombre" class="form-label">Nombre completo</label>
+                            <input required placeholder="Nombre completo" type="text" class="form-control"
+                                id="inputNombre">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Correo eléctronico</label>
+                            <input required placeholder="Correo electrónico" type="email" class="form-control"
+                                id="inputEmail">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputUserReg" class="form-label">Usuario</label>
+                            <input required placeholder="Usuario" type="text" class="form-control" id="inputUserReg">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPasswordReg" class="form-label">Contraseña</label>
+                            <input required placeholder="Ingrese la contraseña" type="password" class="form-control"
+                                id="inputPasswordReg">
+                            <small class="text-muted">Debe tener al menos 6 carácteres</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputConfirmPassword" class="form-label">Confirmar la contraseña</label>
+                            <input required type="password" class="form-control" id="inputConfirmPassword">
+
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Crear usuario</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--Contenido principal-->
+
+    <div id="mainContent" style="display: none;">
+        <!--GRID DE PELICULAS-->
+        <div class="container my4">
+            <h4 class="mb-3">Todas las películas</h4>
+            <div id="gridPeliculas" class="row g-4">
+                <!--Aqui van las peliculas-->
+            </div>
+            <div id="sinResultados" class="alert alert-info text-center" style="display: none;">
+                <i class="bi bi-search"></i> No se encontraron películas.
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- MODAL AGG PELICULA-->
+    <div class="modal fade" id="modalAdd" tabindex="-1" aria-labelledby="modalAddLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalAddLabel">Agregar película</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formPelicula">
+                        <div class="mb-3">
+                            <label for="inputTitulo" class="form-label">Título</label>
+                            <input required placeholder="Título de la pélicula" type="text" class="form-control"
+                                id="inputTitulo">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputGenero" class="form-label">Género</label>
+                            <select class="form-select" name="genero" id="inputGenero">
+                                <option value="">Seleccione el género</option>
+                                <option value="Accion">Acción</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Ciencia ficcion">Ciencia ficción</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Suspenso">Suspenso</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Romance">Romance</option> 
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputDirector" class="form-label">Director</label>
+                            <input required placeholder="Director" type="text" class="form-control" id="inputDirector">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputfecha" class="form-label">Año de publicación</label>
+                            <input required placeholder="Año" type="number" class="form-control"id="inputfecha" min="1900">
+                        </div> 
+
+                        <div class="mb-3">
+                            <label for="inputCalificacion" class="form-label">Calificación (1-10)</label>
+                            <input required type="number" class="form-control" id="inputCalificacion" min="1" max="10" step="0.1">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputDescripcion" class="form-label">Descripción</label>
+                            <textarea required type="text" class="form-control" id="inputDescripcion" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputImg" class="form-label">URL de la imágen</label>
+                            <input required type="url" class="form-control" id="inputImg" rows="3">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>
